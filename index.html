@@ -465,6 +465,9 @@ footer img{width:110px;background:#fff;border-radius:16px;padding:8px}
   footer{padding-bottom:104px}
   .hero-media{margin-bottom:84px}
 }
+/* Sin recuadro azul al tocar un botón o desplegable; el teclado sí conserva el enfoque visible */
+:focus:not(:focus-visible){outline:none}
+button,a,[role="button"],summary{-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
