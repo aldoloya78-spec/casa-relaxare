@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Prueba Clarity · Casa Relaxare</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;color:#222;background:#f6f1e7;line-height:1.5}
+  main{max-width:640px;margin:0 auto;padding:20px}
+  section{min-height:70vh;padding:24px 0;border-bottom:1px solid #d9d0bd}
+  button{font-size:1.1rem;padding:14px 22px;border:0;border-radius:999px;background:#25a05a;color:#fff}
+  #dx{position:fixed;left:8px;right:8px;bottom:8px;max-height:42vh;overflow:auto;background:#10201a;color:#d6f5e3;font:12px/1.4 ui-monospace,monospace;padding:10px;border-radius:12px;white-space:pre-wrap}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zq9ac1g0ce");
+</script>
+<script>
+(function(){
+  var t=document.querySelector('script[src*="clarity.ms/tag"]');
+  if(!t){window.__clTag='NO se insertó';return;}
+  t.addEventListener('load',function(){window.__clTag='descargado OK'});
+  t.addEventListener('error',function(){window.__clTag='ERROR: bloqueado o sin conexión'});
+})();
+window.clarity&&clarity("set","pagina","prueba");
+</script>
+</head>
+<body>
+<main>
+<h1>Prueba de Clarity</h1>
+<p><b>Qué hacer (2 minutos):</b> deja esta página abierta 40 segundos, baja con el dedo hasta el final y toca el botón 3 veces. Abajo, el panel verde muestra qué enviaría Clarity. Después borra este archivo del sitio.</p>
+<p><button id="b" type="button">Toca aquí (0)</button></p>
+<section><h2>Sección 1</h2><p>Texto de prueba corto para medir el desplazamiento y los clics.</p></section>
+<section><h2>Sección 2</h2><p>Casa Relaxare: masajes, terapia física y spa.</p></section>
+<section><h2>Sección 3</h2><p>Sigue bajando.</p></section>
+<section><h2>Sección 4</h2><p>Un poco más.</p></section>
+<section><h2>Fin</h2><p>Si llegaste aquí, ya hiciste scroll completo.</p></section>
+</main>
+<div id="dx">Cargando diagnóstico…</div>
+<script>
+window.__cl=[];
+(function(){
+  function note(t,u,n,st){
+    if(String(u).indexOf('clarity.ms')>-1){
+      window.__cl.push({t:t,u:String(u).replace(/^https?:\/\//,'').slice(0,46),n:n,st:st});
+    }
+  }
+  var xo=XMLHttpRequest.prototype.open, xs=XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open=function(m,u){this.__u=u;return xo.apply(this,arguments)};
+  XMLHttpRequest.prototype.send=function(b){
+    var x=this, n=b&&(b.length||b.size||b.byteLength)||0;
+    if(String(x.__u).indexOf('clarity.ms')>-1){
+      x.addEventListener('loadend',function(){note('xhr',x.__u,n,x.status)});
+    }
+    return xs.apply(this,arguments);
+  };
+  if(window.fetch){
+    var f=window.fetch;
+    window.fetch=function(u,o){
+      var n=o&&o.body&&(o.body.length||o.body.size||o.body.byteLength)||0;
+      var url=typeof u==='string'?u:(u&&u.url);
+      var p=f.apply(this,arguments);
+      if(String(url).indexOf('clarity.ms')>-1){
+        p.then(function(r){note('fetch',url,n,r.status)},function(){note('fetch',url,n,'ERROR')});
+      }
+      return p;
+    };
+  }
+  if(navigator.sendBeacon){
+    var sb=navigator.sendBeacon.bind(navigator);
+    navigator.sendBeacon=function(u,d){
+      var r=sb(u,d);
+      note('beacon',u,d&&(d.length||d.size||d.byteLength)||0,r?'en cola':'RECHAZADO');
+      return r;
+    };
+  }
+})();
+var c=0;
+document.getElementById('b').onclick=function(){c++;this.textContent='Toca aquí ('+c+')'};
+function show(){
+  var ck=document.cookie;
+  var res=performance.getEntriesByType('resource').filter(function(e){return e.name.indexOf('clarity.ms')>-1});
+  var L=[
+    'Hora: '+new Date().toLocaleTimeString(),
+    'Script de Clarity: '+(window.__clTag||'esperando…'),
+    'Cookie _clck (usuario): '+(/_clck=/.test(ck)?'SÍ':'no'),
+    'Cookie _clsk (sesión): '+(/_clsk=/.test(ck)?'SÍ':'no'),
+    'Envíos a clarity.ms detectados: '+window.__cl.length,
+    ''
+  ];
+  window.__cl.slice(-8).forEach(function(e){
+    L.push(e.t+' '+e.u+' | '+e.n+' bytes | estado '+e.st+(e.st===0?' (BLOQUEADO o falló)':''));
+  });
+  L.push('','Recursos de clarity.ms: '+res.length);
+  document.getElementById('dx').textContent=L.join('\n');
+}
+setInterval(show,1500);
+show();
+</script>
+</body>
+</html>
