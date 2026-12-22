@@ -478,38 +478,44 @@
 
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        /* ---------- Nieve suave ---------- */
+        /* ---------- Confeti de cumpleaños ---------- */
         var canvas = document.getElementById("snow");
         if (canvas && !reduced) {
           var ctx = canvas.getContext("2d");
-          var flakes = [], W = 0, H = 0;
+          var pieces = [], W = 0, H = 0;
+          var colors = ["#7a1f2b","#b08d4f","#2f473c","#c98a5a","#a63a4a"];
           function resize(){
             W = canvas.width = window.innerWidth;
             H = canvas.height = window.innerHeight;
           }
           resize();
           window.addEventListener("resize", resize);
-          for (var i = 0; i < 70; i++) {
-            flakes.push({
+          for (var i = 0; i < 80; i++) {
+            pieces.push({
               x: Math.random(), y: Math.random(),
-              r: 1 + Math.random() * 2.4,
-              s: 0.00035 + Math.random() * 0.0008,
-              drift: Math.random() * Math.PI * 2
+              w: 5 + Math.random() * 6, h: 8 + Math.random() * 8,
+              s: 0.0006 + Math.random() * 0.0012,
+              drift: Math.random() * Math.PI * 2,
+              rot: Math.random() * Math.PI, vr: (Math.random() - .5) * 0.04,
+              c: colors[i % colors.length]
             });
           }
-          (function snow(t){
+          (function confetti(t){
             ctx.clearRect(0, 0, W, H);
-            ctx.fillStyle = "rgba(255,255,255,.85)";
-            for (var j = 0; j < flakes.length; j++) {
-              var f = flakes[j];
-              f.y += f.s;
+            for (var j = 0; j < pieces.length; j++) {
+              var f = pieces[j];
+              f.y += f.s; f.rot += f.vr;
               if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
-              var x = (f.x + Math.sin(t / 1600 + f.drift) * 0.012) * W;
-              ctx.beginPath();
-              ctx.arc(x, f.y * H, f.r, 0, Math.PI * 2);
-              ctx.fill();
+              var x = (f.x + Math.sin(t / 1400 + f.drift) * 0.015) * W;
+              ctx.save();
+              ctx.translate(x, f.y * H);
+              ctx.rotate(f.rot);
+              ctx.fillStyle = f.c;
+              ctx.globalAlpha = .85;
+              ctx.fillRect(-f.w/2, -f.h/2, f.w, f.h);
+              ctx.restore();
             }
-            requestAnimationFrame(snow);
+            requestAnimationFrame(confetti);
           })(0);
         }
 
