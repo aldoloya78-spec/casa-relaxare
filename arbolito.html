@@ -408,6 +408,7 @@
               <div><span>Expedición</span><strong id="fechaExp">22 / 12 / 26</strong></div>
               <div><span>Vigencia</span><strong>1 mes</strong></div>
               <div><span>Canjeable desde</span><strong>5 de enero de 2027</strong></div>
+              <div><span>Folio</span><strong id="folioLine">CR-2026-001</strong></div>
             </div>
             <p class="fineprint">La vigencia de un mes no cuenta los días de asueto. El certificado puede canjearse a partir del 5 de enero de 2027, con cita previa.</p>
 
@@ -450,6 +451,8 @@
           var servicio = dato("servicio", "Facial y masaje", 90);
           var mensaje  = dato("mensaje", "", 320);
           var fecha    = dato("fecha", "", 30);
+          var folio    = dato("folio", "CR-2026-001", 20);
+          document.getElementById("folioLine").textContent = folio;
 
           /* Saludo con el nombre de quien recibe */
           if (para) {
@@ -510,7 +513,7 @@
           var texto = "Hola" + (para ? ", soy " + para : "") +
             ". Quiero agendar mi certificado de regalo de " +
             servicio.charAt(0).toLowerCase() + servicio.slice(1) +
-            " de Casa Relaxare.";
+            " de Casa Relaxare. Folio " + folio + ".";
           document.getElementById("ctaWhats").href =
             "https://wa.me/523951190468?text=" + encodeURIComponent(texto);
         })();
