@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Certificado de cumpleaños · Casa Relaxare</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Certificado de cumpleaños · Casa Relaxare">
+<meta property="og:description" content="Hoy es tu día: hay una cajita esperándote. Ábrela, adentro va un certificado de regalo para ti.">
+<meta property="og:image" content="https://casa-relaxare.pages.dev/cumpleanos-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://casa-relaxare.pages.dev/cumpleanos">
+<meta name="twitter:card" content="summary_large_image">
+
+    <meta name="description" content="Un certificado de regalo de cumpleaños de Casa Relaxare." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --cream:#f7f1e5;
+        --cream-2:#efe4d0;
+        --paper:#fffdf7;
+        --burgundy:#6e1423;
+        --burgundy-2:#8a1f33;
+        --gold:#b8912f;
+        --gold-soft:#d9bc6a;
+        --pine:#234434;
+        --pine-2:#2e5a45;
+        --pine-3:#3a7055;
+        --ink:#3d2c22;
+        --muted:#7a675a;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:
+          radial-gradient(120% 70% at 50% -10%, #fffaf0 0%, var(--cream) 55%, var(--cream-2) 100%);
+        color:var(--ink);
+        font-family:"Jost", system-ui, sans-serif;
+        font-weight:300;
+        padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        overflow-x:hidden;
+      }
+      #snow{position:fixed;inset:0;pointer-events:none;z-index:3}
+      main{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:18px 20px 48px}
+
+      /* ---------- Encabezado ---------- */
+      .brand{text-align:center}
+      .brand .casa{
+        font-family:"Cormorant Garamond",serif;
+        font-size:clamp(28px,7vw,40px);
+        font-weight:500;
+        letter-spacing:.14em;
+        text-transform:uppercase;
+        color:var(--burgundy);
+        margin:0;
+      }
+      .brand .slogan{
+        margin:6px 0 0;
+        font-size:12px;
+        letter-spacing:.42em;
+        text-transform:uppercase;
+        color:var(--gold);
+        text-indent:.42em;
+      }
+      .rule{display:flex;align-items:center;gap:12px;max-width:280px;margin:12px auto 0}
+      .rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft))}
+      .rule::after{background:linear-gradient(90deg,var(--gold-soft),transparent)}
+      .rule span{color:var(--gold);font-size:13px;line-height:1}
+
+      h1{
+        font-family:"Cormorant Garamond",serif;
+        font-weight:500;
+        font-style:italic;
+        text-align:center;
+        font-size:clamp(34px,9vw,52px);
+        line-height:1.08;
+        margin:16px 0 4px;
+        color:var(--ink);
+      }
+      .intro{text-align:center;color:var(--muted);font-size:15.5px;line-height:1.5;margin:0 auto;max-width:420px}
+
+      /* ---------- Escena del arbolito ---------- */
+      .scene{
+        position:relative;
+        margin:12px auto 0;
+        max-width:440px;
+        padding:16px 10px 4px;
+      }
+      .arch{
+        position:absolute;inset:0 6% 34px;
+        border:1px solid rgba(184,145,47,.45);
+        border-bottom:none;
+        border-radius:999px 999px 0 0;
+        background:linear-gradient(180deg,rgba(255,253,247,.85),rgba(239,228,208,.35));
+      }
+      .arch::after{
+        content:"";position:absolute;inset:9px 9px 0;
+        border:1px solid rgba(184,145,47,.28);
+        border-bottom:none;border-radius:999px 999px 0 0;
+      }
+      .tree{position:relative;display:block;width:min(78vw,330px);width:min(78vw,330px,max(150px,calc((100svh - 408px - var(--bottom-padding, 0px)) * 0.7692)));margin:0 auto;filter:drop-shadow(0 18px 22px rgba(61,44,34,.18))}
+      .light{animation:twinkle 2.6s ease-in-out infinite}
+      .light.d1{animation-delay:.5s}.light.d2{animation-delay:1.1s}
+      .light.d3{animation-delay:1.7s}.light.d4{animation-delay:.9s}
+      @keyframes twinkle{0%,100%{opacity:.45}50%{opacity:1}}
+      .star{transform-origin:200px 42px;animation:starglow 3.2s ease-in-out infinite}
+      @keyframes starglow{0%,100%{opacity:.85}50%{opacity:1}}
+
+      .ground{
+        position:relative;height:14px;margin:-6px auto 0;max-width:360px;
+        background:radial-gradient(50% 100% at 50% 0,rgba(110,20,35,.20),transparent 70%);
+        border-radius:50%;
+      }
+
+      /* ---------- Cajita de regalo ---------- */
+      .gift-wrap{position:relative;text-align:center;margin-top:-22px}
+      .gift{
+        position:relative;display:inline-block;background:none;border:none;cursor:pointer;
+        padding:26px 26px 6px;min-width:150px;
+        -webkit-tap-highlight-color:transparent;
+      }
+      .gift:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:12px}
+      .gift .glow,.gift .box,.gift .box-body,.gift .box-lid,.gift .bow{display:block}
+      .gift .glow{
+        position:absolute;left:50%;top:52%;width:170px;height:170px;transform:translate(-50%,-50%);
+        background:radial-gradient(circle,rgba(217,188,106,.5),transparent 65%);
+        opacity:0;transition:opacity .8s ease;pointer-events:none;
+      }
+      .gift.open .glow{opacity:1}
+      .box{position:relative;width:118px;height:92px;margin:0 auto}
+      .box-body{
+        position:absolute;left:6px;right:6px;bottom:0;height:74px;
+        background:linear-gradient(180deg,var(--burgundy-2),var(--burgundy));
+        border-radius:4px 4px 8px 8px;
+        box-shadow:0 14px 24px rgba(110,20,35,.30), inset 0 1px 0 rgba(255,255,255,.25);
+      }
+      .box-body::before{
+        content:"";position:absolute;left:50%;top:0;bottom:0;width:20px;transform:translateX(-50%);
+        background:linear-gradient(90deg,#a37f24,var(--gold-soft),#a37f24);
+      }
+      .box-lid{
+        position:absolute;left:0;right:0;bottom:70px;height:26px;z-index:2;
+        background:linear-gradient(180deg,#96253d,var(--burgundy-2));
+        border-radius:6px;
+        box-shadow:0 6px 14px rgba(110,20,35,.28), inset 0 1px 0 rgba(255,255,255,.3);
+        transform-origin:12% 100%;
+        transition:transform 1s cubic-bezier(.34,1.3,.5,1);
+      }
+      .box-lid::before{
+        content:"";position:absolute;left:50%;top:0;bottom:0;width:20px;transform:translateX(-50%);
+        background:linear-gradient(90deg,#a37f24,var(--gold-soft),#a37f24);
+      }
+      .bow{position:absolute;left:50%;bottom:92px;z-index:3;transform:translateX(-50%);transition:transform 1s cubic-bezier(.34,1.3,.5,1),opacity .6s ease}
+      .bow i{
+        position:absolute;bottom:0;width:34px;height:22px;border:5px solid var(--gold);
+        border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+      }
+      .bow i:first-child{right:2px;transform:rotate(-24deg)}
+      .bow i:last-child{left:2px;transform:rotate(24deg)}
+      .gift:not(.open) .box{animation:nudge 2.8s ease-in-out infinite}
+      @keyframes nudge{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-2.4deg)}94%{transform:rotate(2.4deg)}97%{transform:rotate(-1.2deg)}}
+      .gift.open .box-lid{transform:translate(-46px,-58px) rotate(-38deg)}
+      .gift.open .bow{transform:translate(-92px,-96px) rotate(-50deg);opacity:.9}
+      .sparkle{
+        position:absolute;left:50%;top:44%;width:7px;height:7px;pointer-events:none;z-index:4;
+        background:var(--gold-soft);
+        clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+      }
+      .hint{
+        margin:2px 0 0;font-size:13px;letter-spacing:.34em;text-transform:uppercase;
+        color:var(--burgundy);text-indent:.34em;
+      }
+      .hint small{display:block;margin-top:7px;letter-spacing:.08em;text-transform:none;text-indent:0;color:var(--muted);font-size:14px}
+
+      /* ---------- Certificado ---------- */
+      .cert-section{
+        opacity:0;transform:translateY(26px);
+        transition:opacity .9s ease,transform .9s ease;
+      }
+      .cert-section[hidden]{display:none}
+      .cert-section.revealed{opacity:1;transform:none}
+      .cert{
+        position:relative;margin:34px auto 0;max-width:560px;
+        background:var(--paper);
+        border:1px solid var(--gold-soft);
+        box-shadow:0 24px 50px rgba(61,44,34,.16);
+        padding:14px;
+      }
+      .cert-inner{
+        border:1px solid rgba(184,145,47,.55);
+        padding:38px 30px 34px;text-align:center;position:relative;
+      }
+      .corner{position:absolute;width:26px;height:26px;border-color:var(--gold);border-style:solid;border-width:0}
+      .corner.tl{top:8px;left:8px;border-top-width:2px;border-left-width:2px}
+      .corner.tr{top:8px;right:8px;border-top-width:2px;border-right-width:2px}
+      .corner.bl{bottom:8px;left:8px;border-bottom-width:2px;border-left-width:2px}
+      .corner.br{bottom:8px;right:8px;border-bottom-width:2px;border-right-width:2px}
+      .cert .casa{
+        font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:500;
+        letter-spacing:.16em;text-transform:uppercase;color:var(--burgundy);margin:0;
+      }
+      .cert .slogan{margin:5px 0 0;font-size:10.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);text-indent:.4em}
+      .cert h2{
+        font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;
+        font-size:clamp(34px,8vw,44px);margin:24px 0 4px;color:var(--ink);
+      }
+      .cert .vale{margin:0;color:var(--muted);font-size:15px;letter-spacing:.06em}
+      .services{
+        display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:22px 0 4px;
+      }
+      .service{
+        display:flex;align-items:center;gap:9px;
+        border:1px solid rgba(184,145,47,.6);border-radius:999px;
+        padding:9px 20px 9px 14px;
+        font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;color:var(--burgundy);
+        background:rgba(247,241,229,.7);
+      }
+      .service .x{
+        display:inline-flex;align-items:center;justify-content:center;
+        width:22px;height:22px;border-radius:50%;
+        background:var(--burgundy);color:#fff;font-family:"Jost",sans-serif;
+        font-size:12px;font-weight:500;
+      }
+      .fields{margin:28px auto 0;max-width:420px;text-align:left}
+      .field{display:flex;align-items:baseline;gap:12px;margin-top:16px}
+      .field label{
+        flex:0 0 74px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+      }
+      .field .line{
+        flex:1;border-bottom:1px dotted rgba(122,103,90,.65);min-height:30px;
+        font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500;color:var(--ink);
+        padding-bottom:2px;
+      }
+      .message{
+        margin:30px auto 0;max-width:440px;
+        font-family:"Cormorant Garamond",serif;font-style:italic;
+        font-size:clamp(20px,5vw,23px);line-height:1.5;color:var(--ink);
+      }
+      .message .from{
+        display:block;margin-top:14px;font-style:normal;font-size:19px;color:var(--burgundy);
+      }
+      .details{
+        display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;
+        margin:32px auto 0;max-width:480px;
+        border-top:1px solid rgba(184,145,47,.4);
+        border-bottom:1px solid rgba(184,145,47,.4);
+        padding:16px 4px;
+      }
+      .details div span{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+      .details div strong{font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;color:var(--ink);line-height:1.25}
+      .fineprint{margin:16px auto 0;max-width:440px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+      .cta{
+        display:inline-flex;align-items:center;gap:10px;margin-top:24px;
+        min-height:48px;padding:12px 30px;border-radius:999px;
+        background:var(--burgundy);color:#fdf6e9;text-decoration:none;
+        font-size:14px;letter-spacing:.22em;text-transform:uppercase;text-indent:.1em;
+        box-shadow:0 12px 26px rgba(110,20,35,.30);
+        transition:background .25s ease,transform .25s ease;
+      }
+      .cta:hover{background:var(--burgundy-2);transform:translateY(-1px)}
+      .where{margin:18px 0 0;font-size:14.5px;color:var(--muted);line-height:1.7}
+      .where strong{color:var(--ink);font-weight:500}
+
+      footer{text-align:center;margin-top:36px;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+      footer .dot{color:var(--gold);margin:0 8px}
+
+      @media (max-width:520px){
+        .details{grid-template-columns:1fr;gap:14px}
+        .cert-inner{padding:32px 20px 30px}
+        .field label{flex-basis:62px}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .light,.star,.gift:not(.open) .box{animation:none}
+        .box-lid,.bow,.cert-section{transition-duration:.01s}
+      }
+      @media print{
+        #snow,.scene,.gift-wrap,footer,.cta{display:none!important}
+        body{background:#fff}
+        .cert-section{display:block!important;opacity:1;transform:none}
+        .cert{box-shadow:none;margin-top:0}
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <main>
+      <header class="brand">
+        <p class="casa">Casa Relaxare</p>
+        <p class="slogan">Relaja · Recupera · Renueva</p>
+        <div class="rule" aria-hidden="true"><span>✦</span></div>
+      </header>
+
+      <h1>¡Feliz cumpleaños!</h1>
+      <p class="intro" id="intro">Hoy es tu día: hay una cajita esperándote. Ábrela, adentro va un regalo para ti.</p>
+
+      <section class="scene" aria-label="Pastel de cumpleaños de Casa Relaxare">
+        <div class="arch" aria-hidden="true"></div>
+        <svg class="tree" viewBox="0 0 400 520" role="img" aria-label="Pastel de cumpleaños de Casa Relaxare">
+<ellipse cx="200" cy="455" rx="150" ry="22" fill="#e8dcc8"/>
+<rect x="80" y="350" width="240" height="95" rx="14" fill="#7a1f2b"/>
+<rect x="80" y="350" width="240" height="26" rx="13" fill="#f3e5cf"/>
+<rect x="110" y="265" width="180" height="90" rx="14" fill="#a63a4a"/>
+<rect x="110" y="265" width="180" height="24" rx="12" fill="#f3e5cf"/>
+<rect x="140" y="190" width="120" height="80" rx="14" fill="#c98a5a"/>
+<rect x="140" y="190" width="120" height="22" rx="11" fill="#f3e5cf"/>
+<g stroke="#b08d4f" stroke-width="5" stroke-linecap="round"><line x1="165" y1="190" x2="165" y2="140"/><line x1="200" y1="190" x2="200" y2="130"/><line x1="235" y1="190" x2="235" y2="140"/></g>
+<g fill="#e9b44c"><ellipse cx="165" cy="128" rx="9" ry="15"/><ellipse cx="200" cy="117" rx="10" ry="17"/><ellipse cx="235" cy="128" rx="9" ry="15"/></g>
+<g fill="#f3e5cf"><circle cx="120" cy="405" r="7"/><circle cx="170" cy="420" r="7"/><circle cx="225" cy="405" r="7"/><circle cx="275" cy="420" r="7"/><circle cx="155" cy="315" r="6"/><circle cx="205" cy="328" r="6"/><circle cx="250" cy="315" r="6"/></g>
+</svg>
+        <div class="ground" aria-hidden="true"></div>
+
+        <div class="gift-wrap">
+          <button class="gift" id="giftBtn" type="button" aria-expanded="false" aria-controls="certSection" aria-label="Abrir la cajita de regalo">
+            <span class="glow" aria-hidden="true"></span>
+            <span class="box" aria-hidden="true">
+              <span class="bow"><i></i><i></i></span>
+              <span class="box-lid"></span>
+              <span class="box-body"></span>
+            </span>
+          </button>
+          <p class="hint" id="giftHint">Toca la cajita<small>Hay un regalo de cumpleaños para ti</small></p>
+        </div>
+      </section>
+
+      <section class="cert-section" id="certSection" aria-live="polite" hidden>
+        <article class="cert" aria-label="Certificado de regalo de Casa Relaxare">
+          <div class="cert-inner">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+
+            <p class="casa">Casa Relaxare</p>
+            <p class="slogan">Relaja · Recupera · Renueva</p>
+
+            <h2>Certificado de regalo</h2>
+            <p class="vale">Vale por una sesión de</p>
+
+            <div class="services" id="services">
+              <span class="service"><span class="x" aria-hidden="true">✓</span>Facial</span>
+              <span class="service"><span class="x" aria-hidden="true">✓</span>Masaje</span>
+            </div>
+
+            <div class="fields">
+              <div class="field">
+                <label>Para</label>
+                <span class="line" id="paraLine" aria-label="Espacio para el nombre de quien recibe el certificado"></span>
+              </div>
+              <div class="field">
+                <label>De parte de</label>
+                <span class="line" id="deLine">Casa Relaxare</span>
+              </div>
+            </div>
+
+            <p class="message">
+              <span id="messageText">«Que este nuevo año te regale un momento solo para ti: para relajarte, recuperarte y renovarte. ¡Feliz cumpleaños!»</span>
+              <span class="from" id="fromLine">— Casa Relaxare</span>
+            </p>
+
+            <div class="details">
+              <div><span>Expedición</span><strong id="fechaExp">22 / 12 / 26</strong></div>
+              <div><span>Vigencia</span><strong>1 mes</strong></div>
+              <div><span>Canjeable</span><strong>Con cita previa</strong></div>
+              <div><span>Folio</span><strong id="folioLine">CR-2026-002</strong></div>
+            </div>
+            <p class="fineprint">La vigencia de un mes no cuenta los días de asueto. Canjeable con cita previa.</p>
+
+            <a class="cta" id="ctaWhats" href="https://wa.me/523951190468?text=Hola%2C%20quiero%20agendar%20mi%20certificado%20de%20regalo%20de%20facial%20y%20masaje%20de%20Casa%20Relaxare." target="_blank" rel="noopener">
+              Reservar por WhatsApp
+            </a>
+            <p class="where">
+              <strong>Casa Relaxare</strong> · Santa Teresa #9, San Juan de los Lagos<br />
+              WhatsApp <strong>395 119 0468</strong>
+            </p>
+          </div>
+        </article>
+      </section>
+
+
+      <footer>Casa Relaxare<span class="dot">✦</span>Feliz cumpleaños</footer>
+    </main>
+
+    <noscript>
+      <style>.cert-section{display:block!important;opacity:1;transform:none}.hint{display:none}</style>
+    </noscript>
+
+    <script>
+      (function(){
+        /* ---------- Plantilla: datos desde el enlace ----------
+           Parámetros: ?para=María&de=Equipo+Panchis&servicio=Facial+y+masaje
+                       &mensaje=...&fecha=22/12/26
+           Sin parámetros se muestran los valores por defecto. */
+        (function aplicarPlantilla(){
+          var params = new URLSearchParams(window.location.search);
+          function dato(nombre, defecto, max){
+            var v = params.get(nombre);
+            if (v === null) return defecto;
+            v = v.replace(/\s+/g, " ").trim();
+            if (!v) return defecto;
+            return v.length > max ? v.slice(0, max).trim() : v;
+          }
+          var para     = dato("para", "", 60);
+          var de       = dato("de", "Casa Relaxare", 60);
+          var servicio = dato("servicio", "Facial y masaje", 90);
+          var mensaje  = dato("mensaje", "", 320);
+          var fecha    = dato("fecha", "", 30);
+          var folio    = dato("folio", "CR-2026-002", 20);
+          document.getElementById("folioLine").textContent = folio;
+
+          /* Saludo con el nombre de quien recibe */
+          if (para) {
+            document.getElementById("intro").textContent =
+              para + ", hoy es tu día: hay una cajita esperándote. Ábrela, adentro va un regalo para ti.";
+            document.title = "Para " + para + " · Casa Relaxare";
+            var paraLine = document.getElementById("paraLine");
+            paraLine.textContent = para;
+            paraLine.removeAttribute("aria-label");
+          }
+
+          /* Servicios: "Facial, Masaje" o "Facial y masaje" => una pastilla por servicio */
+          var partes = servicio.split(/[,;]/).map(function(x){ return x.trim(); }).filter(Boolean);
+          if (partes.length === 1) {
+            var m = partes[0].match(/^(.+?)\s+y\s+(.+)$/i);
+            if (m && m[1].split(" ").length <= 3 && m[2].split(" ").length <= 3) {
+              partes = [m[1].trim(), m[2].trim()];
+            }
+          }
+          var cont = document.getElementById("services");
+          cont.textContent = "";
+          partes.slice(0, 4).forEach(function(nombre){
+            var pill = document.createElement("span");
+            pill.className = "service";
+            var check = document.createElement("span");
+            check.className = "x";
+            check.setAttribute("aria-hidden", "true");
+            check.textContent = "✓";
+            pill.appendChild(check);
+            pill.appendChild(document.createTextNode(
+              nombre.charAt(0).toUpperCase() + nombre.slice(1)));
+            cont.appendChild(pill);
+          });
+
+          /* De parte de + firma del mensaje */
+          document.getElementById("deLine").textContent = de;
+          document.getElementById("fromLine").textContent = "— " + de;
+
+          /* Mensaje personalizado (con comillas si no las trae) */
+          if (mensaje) {
+            if (!/^[«"“]/.test(mensaje)) mensaje = "«" + mensaje + "»";
+            document.getElementById("messageText").textContent = mensaje;
+          }
+
+          /* Fecha de expedición: acepta 22/12/26 o 2026-12-22 */
+          if (fecha) {
+            var iso = fecha.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+            if (iso) {
+              fecha = iso[3].padStart(2, "0") + " / " + iso[2].padStart(2, "0") +
+                      " / " + iso[1].slice(2);
+            } else {
+              fecha = fecha.replace(/\s*\/\s*/g, " / ");
+            }
+            document.getElementById("fechaExp").textContent = fecha;
+          }
+
+          /* WhatsApp con los datos de este certificado */
+          var texto = "Hola" + (para ? ", soy " + para : "") +
+            ". Quiero agendar mi certificado de regalo de " +
+            servicio.charAt(0).toLowerCase() + servicio.slice(1) +
+            " de Casa Relaxare. Folio " + folio + ".";
+          document.getElementById("ctaWhats").href =
+            "https://wa.me/523951190468?text=" + encodeURIComponent(texto);
+        })();
+
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- Nieve suave ---------- */
+        var canvas = document.getElementById("snow");
+        if (canvas && !reduced) {
+          var ctx = canvas.getContext("2d");
+          var flakes = [], W = 0, H = 0;
+          function resize(){
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+          }
+          resize();
+          window.addEventListener("resize", resize);
+          for (var i = 0; i < 70; i++) {
+            flakes.push({
+              x: Math.random(), y: Math.random(),
+              r: 1 + Math.random() * 2.4,
+              s: 0.00035 + Math.random() * 0.0008,
+              drift: Math.random() * Math.PI * 2
+            });
+          }
+          (function snow(t){
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = "rgba(255,255,255,.85)";
+            for (var j = 0; j < flakes.length; j++) {
+              var f = flakes[j];
+              f.y += f.s;
+              if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+              var x = (f.x + Math.sin(t / 1600 + f.drift) * 0.012) * W;
+              ctx.beginPath();
+              ctx.arc(x, f.y * H, f.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            requestAnimationFrame(snow);
+          })(0);
+        }
+
+        /* ---------- Abrir la cajita ---------- */
+        var btn = document.getElementById("giftBtn");
+        var section = document.getElementById("certSection");
+        var hint = document.getElementById("giftHint");
+        var opened = false;
+
+        function burst(){
+          if (reduced) return;
+          for (var i = 0; i < 26; i++) {
+            var s = document.createElement("span");
+            s.className = "sparkle";
+            btn.appendChild(s);
+            var angle = Math.random() * Math.PI * 2;
+            var dist = 70 + Math.random() * 110;
+            var dx = Math.cos(angle) * dist;
+            var dy = Math.sin(angle) * dist - 60;
+            s.animate([
+              { transform: "translate(-50%,-50%) scale(.4) rotate(0deg)", opacity: 1 },
+              { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(1.15) rotate(160deg)", opacity: 0 }
+            ], { duration: 950 + Math.random() * 550, easing: "cubic-bezier(.2,.8,.3,1)" })
+            .onfinish = (function(el){ return function(){ el.remove(); }; })(s);
+          }
+        }
+
+        btn.addEventListener("click", function(){
+          if (opened) {
+            section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+            return;
+          }
+          opened = true;
+          btn.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          btn.setAttribute("aria-label", "Ver el certificado de regalo");
+          hint.innerHTML = "¡Feliz cumpleaños!<small>Tu certificado está aquí abajo</small>";
+          burst();
+          setTimeout(function(){
+            section.hidden = false;
+            requestAnimationFrame(function(){
+              requestAnimationFrame(function(){
+                section.classList.add("revealed");
+              });
+            });
+            setTimeout(function(){
+              section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+            }, 450);
+          }, 550);
+        });
+
+      })();
+    </script>
+  </body>
+</html>
